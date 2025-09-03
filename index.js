@@ -18,7 +18,7 @@ app.use(express.json());
 app.get('/personagens', (req, res) => {
   const id = parseInt(req.query.id);
   if (id) {
-    const p = personagens.find(p => p.id === id);
+    const p = personagens.find(p => p.id === id); //encontre personagens por id
     if (p) return res.json(p);
     return res.status(404).json({ erro: "Personagem não encontrado" });
   }
